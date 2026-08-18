@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  name      String
+  avatarUrl String?
+  isOnline  Boolean  @default(false)
+  lastSeen  DateTime @default(now())
+  messages  Message[]
+  statuses  Status[]
+  groups    Group[]
+  createdAt DateTime @default(now())
+}
+
+model Group {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  avatarUrl   String?
+  users       User[]
+  messages    Message[]
+  createdAt   DateTime  @default(now())
+}
+
+model Status {
+  id        String   @id @default(uuid())
+  content   String
+  songName  String?  @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id             String   @id @default(uuid())
+  content        String   @db.Text
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  conversationId String?
+  groupId        String?
+  group          Group?   @relation(fields: [groupId], references: [id])
+  createdAt      DateTime @default(now())
+  
+  @@index([conversationId])
+  @@index([groupId])
+  @@index([userId])
+}
