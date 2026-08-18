@@ -7,7 +7,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Chat App",
+  title: "Connection",
   description: "Real-time chat application with TiDB and Pusher",
 };
 
