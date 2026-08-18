@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { MessageSquare, Users, Settings, LogOut, Send, Search, Loader2, Music, Plus, Phone, Video, X, Play, Pause } from 'lucide-react';
+import { MessageSquare, Users, Settings, LogOut, Send, Search, Loader2, Music, Plus, Phone, Video, X, Play, Pause, ArrowLeft } from 'lucide-react';
 import { pusherClient } from '@/lib/pusherClient';
 import './page.css';
 
@@ -500,7 +500,7 @@ export default function Home() {
   }
 
   return (
-    <main className="app-container">
+    <main className={`app-container ${activeContact || activeGroup ? 'chat-active' : 'chat-inactive'}`}>
       {/* WhatsApp Web Style Left Rail */}
       <nav className="sidebar-rail glass-panel">
         <div className="rail-top">
@@ -705,6 +705,10 @@ export default function Home() {
       {/* Main Chat Window */}
       <section className="chat-window glass-panel">
         <header className="chat-header">
+          <button className="mobile-back-button glass-button icon-button" onClick={() => { setActiveContact(null); setActiveGroup(null); }}>
+            <ArrowLeft size={20} />
+          </button>
+          
           {activeGroup ? (
              <div className="chat-title">
                <div className="avatar bg-gradient-3"><Users size={20} color="white" /></div>

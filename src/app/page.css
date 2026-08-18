@@ -690,21 +690,53 @@
 .call-btn.accept { background: #10b981; }
 .call-btn.reject { background: #ef4444; }
 
-@media (max-width: 900px) {
+.mobile-back-button {
+  display: none;
+  margin-right: 12px;
+}
+
+@media (max-width: 768px) {
   .app-container {
-    padding: 12px;
-    gap: 12px;
+    padding: 0;
+    gap: 0;
+    border-radius: 0;
   }
   
-  .sidebar {
-    width: 80px;
+  .sidebar-rail {
+    border-radius: 0;
+    border-right: none;
   }
   
-  .contact-info, .time, .search-container, .logo h2, .sidebar-footer {
+  .sidebar-content {
+    border-radius: 0;
+    flex: 1;
+  }
+  
+  .chat-window {
+    border-radius: 0;
+  }
+
+  /* When no chat is selected */
+  .app-container.chat-inactive .chat-window {
     display: none;
   }
   
-  .logo {
-    justify-content: center;
+  /* When a chat is selected */
+  .app-container.chat-active .sidebar-rail,
+  .app-container.chat-active .sidebar-content {
+    display: none;
+  }
+  
+  .app-container.chat-active .chat-window {
+    width: 100%;
+    flex: 1;
+  }
+
+  .mobile-back-button {
+    display: flex;
+  }
+  
+  .contact-info h4 {
+    font-size: 1rem;
   }
 }
