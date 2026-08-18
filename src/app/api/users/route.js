@@ -31,6 +31,9 @@ export async function POST(request) {
 
     if (user) {
       // User exists, verify password
+      if (!user.password) {
+        return NextResponse.json({ error: 'Legacy account detected. Please create a new account.' }, { status: 401 });
+      }
       const isPasswordValid = await bcrypt.compare(password, user.password);
       if (!isPasswordValid) {
         return NextResponse.json({ error: 'Incorrect password' }, { status: 401 });
