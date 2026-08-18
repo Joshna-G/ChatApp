@@ -3,7 +3,6 @@ import { prisma } from '@/lib/prisma';
 
 export async function GET() {
   try {
-    // Ensure default channel exists
     let channel = await prisma.channel.findFirst({
       where: { name: 'General' },
     });
